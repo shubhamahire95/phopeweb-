@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhonePe Style - Pay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="pay">
+    <div class="page">
+      <div class="topbar">
+        <a class="icon-btn" href="index.html">&larr;</a>
+        <div>
+          <div class="title">Pay</div>
+          <div class="subtitle">Merchant payment</div>
+        </div>
+        <button class="icon-btn">?</button>
+      </div>
+
+      <div class="card">
+        <div class="merchant-card">
+          <div class="avatar" data-avatar>SM</div>
+          <div>
+            <div class="title" style="font-size: 1.1rem;" data-merchant>SANTOSH CHANGDEO</div>
+          <div class="subtitle">Banking name: <span data-upi>merchant@upi</span></div>
+          <div class="subtitle">Bank: <span data-bank>Demo Bank</span></div>
+        </div>
+      </div>
+
+        <form autocomplete="off" data-pay-form style="margin-top: 14px; display: grid; gap: 12px;">
+          <div class="input-group">
+            <label for="amount">Enter amount</label>
+            <input id="amount" name="amount" type="number" min="1" placeholder="Rs 0" required />
+          </div>
+          <div class="input-group">
+            <textarea id="message" name="message" rows="3" placeholder="Add a message (optional)"></textarea>
+          </div>
+          <button class="primary-btn" type="submit">Proceed To Pay</button>
+        </form>
+      </div>
+
+      <div class="keypad">
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button style="grid-column: 2 / 3;">0</button>
+      </div>
+
+      <div class="subtitle">Demo only. No real banking.</div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

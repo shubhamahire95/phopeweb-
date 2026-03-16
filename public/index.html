@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhonePe Style - Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="home">
+    <div class="page">
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo">S</div>
+        </div>
+        <button class="icon-btn">?</button>
+      </div>
+
+      <div class="card hero">
+        <div class="subtitle">Pay via RuPay Credit Card on UPI</div>
+        <h2>Earn reward points</h2>
+        <div class="link-pill">
+          Link Card
+          <span class="pill-arrow">&rarr;</span>
+        </div>
+        <div class="hero-art">
+          <div class="sparkle star-1"></div>
+          <div class="sparkle star-2"></div>
+          <div class="sparkle star-3"></div>
+          <div class="sparkle star-4"></div>
+          <div class="ru-card">
+            <div class="card-chip"></div>
+            <div class="card-brand">RuPay</div>
+            <div class="card-shadow"></div>
+            <div class="coin coin-1">&#8377;</div>
+            <div class="coin coin-2">&#8377;</div>
+          </div>
+        </div>
+        <div class="sparkle one"></div>
+        <div class="sparkle two"></div>
+      </div>
+
+      <div class="section-title">
+        <span>Money Transfers</span>
+        <span class="badge badge-warm">Refer &#8377;200</span>
+      </div>
+      <div class="card">
+        <div class="quick-grid">
+          <a class="quick-item" href="pay.html">
+            <div class="bubble">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="3" width="10" height="18" rx="2"></rect>
+                <circle cx="12" cy="17" r="1.2"></circle>
+              </svg>
+            </div>
+            To Mobile Number
+          </a>
+          <a class="quick-item" href="pay.html">
+            <div class="bubble">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 10h16v8H4z"></path>
+                <path d="M3 9l9-4 9 4"></path>
+                <path d="M6 18h12"></path>
+              </svg>
+            </div>
+            To Bank & Self A/c
+          </a>
+          <a class="quick-item" href="#history">
+            <div class="bubble">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v12"></path>
+                <path d="M7 11l5 5 5-5"></path>
+              </svg>
+            </div>
+            Receive Money
+          </a>
+          <a class="quick-item" href="#history">
+            <div class="bubble">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16v10H4z"></path>
+                <path d="M8 7v10"></path>
+                <path d="M12 12h5"></path>
+              </svg>
+            </div>
+            Check Balance
+          </a>
+        </div>
+      </div>
+
+      <div class="chip-row">
+        <div class="chip">
+          <div class="chip-icon">Ag</div>
+          Start saving in pure Silver
+        </div>
+        <div class="chip">
+          <div class="chip-icon">MF</div>
+          Daily Mutual Fund SIP
+        </div>
+      </div>
+
+      <div class="section-title">
+        <span>Recharge & Bills</span>
+      </div>
+      <div class="tile-grid">
+        <div class="tile">
+          <div class="tile-icon">MOB</div>
+          Mobile
+        </div>
+        <div class="tile">
+          <div class="tile-icon">TAG</div>
+          Fastag
+        </div>
+        <div class="tile">
+          <div class="tile-icon">ELE</div>
+          Electricity
+        </div>
+        <div class="tile">
+          <div class="tile-icon">LOA</div>
+          Loan Repay
+        </div>
+      </div>
+
+      <div class="banner-row">
+        <div class="banner-card">
+          <div>Switch to 5G with Jio SIM</div>
+          <div class="mini-badge">SIM</div>
+        </div>
+        <div class="more-card">More -></div>
+      </div>
+
+      <div class="section-title">
+        <span>Loans</span>
+      </div>
+      <div class="tile-grid">
+        <div class="tile">
+          <div class="tile-icon">P1</div>
+          Personal
+        </div>
+        <div class="tile">
+          <div class="tile-icon">P2</div>
+          Business
+        </div>
+        <div class="tile">
+          <div class="tile-icon">GOL</div>
+          Gold
+        </div>
+        <div class="tile">
+          <div class="tile-icon">CSH</div>
+          Cash
+        </div>
+      </div>
+
+      <div class="card" id="history">
+        <div class="section-title" style="margin-top: 0;">
+          <span>Recent payments</span>
+          <span class="badge">Live</span>
+        </div>
+        <div class="history-list" data-history></div>
+      </div>
+
+      <div class="subtitle">Simulation only. No real banking or UPI transactions.</div>
+    </div>
+
+    <div class="bottom-nav">
+      <div class="nav-item active">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 11l8-6 8 6v8H4z"></path>
+            <path d="M9 19v-5h6v5"></path>
+          </svg>
+        </span>
+        Home
+      </div>
+      <div class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6"></circle>
+            <path d="M20 20l-4-4"></path>
+          </svg>
+        </span>
+        Search
+      </div>
+      <a class="fab" href="scan.html" aria-label="Scan">
+        <span class="fab-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="4" width="6" height="6" rx="1.5"></rect>
+            <rect x="14" y="4" width="6" height="6" rx="1.5"></rect>
+            <rect x="4" y="14" width="6" height="6" rx="1.5"></rect>
+            <path d="M14 14h6v6h-6z"></path>
+          </svg>
+        </span>
+        <span class="fab-label">SCAN</span>
+      </a>
+      <div class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4a6 6 0 0 1 6 6v4l2 2H4l2-2v-4a6 6 0 0 1 6-6z"></path>
+            <path d="M9.5 18a2.5 2.5 0 0 0 5 0"></path>
+          </svg>
+        </span>
+        Alerts
+        <span class="dot-badge">1</span>
+      </div>
+      <a class="nav-item" href="dashboard.html">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20a8 8 0 0 1 16 0"></path>
+          </svg>
+        </span>
+        History
+      </a>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+

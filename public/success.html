@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhonePe Style - Success</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="success">
+    <div class="success-header">
+      <div class="success-check">&check;</div>
+      <div class="title">Payment Successful</div>
+      <div class="subtitle" data-time>15 March 2026 at 10:26 AM</div>
+    </div>
+
+    <div class="page" style="padding-top: 0;">
+      <div class="success-alert" data-alert>Payment received</div>
+      <div class="card success-card">
+        <div class="success-merchant">
+          <div class="success-icon">UP</div>
+          <div>
+            <div class="title" data-merchant>XXXXXXXXXXXX1019</div>
+            <div class="subtitle" data-bank>Bank Of India</div>
+          </div>
+        </div>
+        <div class="success-amount" data-amount>Rs 1</div>
+        <div class="success-divider"></div>
+        <div class="success-actions">
+          <div class="success-action">
+            <div class="mini">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 10h16v8H4zM6 6h12v3H6zM8 18h8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="subtitle">Check Balance</div>
+          </div>
+          <div class="success-action">
+            <div class="mini">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M6 4h9l3 3v13H6zM9 4v4h6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="subtitle">View Details</div>
+          </div>
+          <div class="success-action">
+            <div class="mini">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="6" cy="12" r="2" fill="currentColor" />
+                <circle cx="18" cy="6" r="2" fill="currentColor" />
+                <circle cx="18" cy="18" r="2" fill="currentColor" />
+                <path
+                  d="M8 11l7-4M8 13l7 4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="subtitle">Share Receipt</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="success-panel"></div>
+      <a class="done-btn" href="index.html">Done</a>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+

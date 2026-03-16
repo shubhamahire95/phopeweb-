@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhonePe Style - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="dashboard">
+    <div class="page">
+      <div class="topbar">
+        <a class="icon-btn" href="index.html"><</a>
+        <div>
+          <div class="title">Payments Command</div>
+          <div class="subtitle">Live UPI view</div>
+        </div>
+        <button class="icon-btn">ALL</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin-top: 0;">
+          <span>Total transactions</span>
+          <span class="badge" data-total-payments>0</span>
+        </div>
+        <div class="balance" data-total-amount>Rs 0.00</div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="section-title" style="margin-top: 0;">
+          <span>Amount graph</span>
+          <span class="badge">Live</span>
+        </div>
+        <canvas id="amountChart" height="180"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin-top: 0;">
+          <span>Payment list</span>
+          <span class="badge">Realtime</span>
+        </div>
+        <div class="history-list" data-transactions></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

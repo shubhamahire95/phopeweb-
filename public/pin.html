@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhonePe Style - PIN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="pin">
+    <div class="page">
+      <div class="topbar">
+        <a class="icon-btn" href="pay.html"><</a>
+        <div>
+          <div class="title">Enter UPI PIN</div>
+          <div class="subtitle">Demo verification</div>
+        </div>
+        <button class="icon-btn">SAFE</button>
+      </div>
+
+      <div class="card">
+        <div class="subtitle">6-digit PIN</div>
+        <div class="pin-display" style="margin-top: 12px;">
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+        </div>
+      </div>
+
+      <div class="keypad">
+        <button data-key="1">1</button>
+        <button data-key="2">2</button>
+        <button data-key="3">3</button>
+        <button data-key="4">4</button>
+        <button data-key="5">5</button>
+        <button data-key="6">6</button>
+        <button data-key="7">7</button>
+        <button data-key="8">8</button>
+        <button data-key="9">9</button>
+        <button data-key="0" style="grid-column: 2 / 3;">0</button>
+      </div>
+
+      <button class="primary-btn" data-reset>Clear PIN</button>
+
+      <div class="subtitle">PIN is masked and not verified with any bank.</div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

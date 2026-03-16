@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhonePe Style - Bank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="bank">
+    <div class="page">
+      <div class="topbar">
+        <a class="icon-btn" href="pay.html">&larr;</a>
+        <div class="title">Pay</div>
+        <button class="icon-btn">?</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin-top: 0;">
+          <span>Total payable</span>
+          <span class="balance" data-amount>Rs 0</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="subtitle">Recommended</div>
+        <div class="history-list bank-list" style="margin-top: 12px;">
+          <button class="list-item bank-item selected" data-bank="Bank Of Baroda •• 4912">
+            <div class="bank-logo">B</div>
+            <div class="bank-meta">
+              <div>Bank Of Baroda</div>
+              <div class="subtitle">•• 4912 UPI</div>
+            </div>
+            <span class="bank-action">Pay</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="subtitle">Add payment methods</div>
+        <div class="list-item bank-add" style="margin-top: 12px;">
+          <div class="bank-logo">+</div>
+          <div>Add bank accounts</div>
+          <span class="bank-action">Add</span>
+        </div>
+      </div>
+
+      <button class="primary-btn" data-pay-btn>Pay Rs 0</button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
