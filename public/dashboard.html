@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PhonePe Style - Dashboard</title>
+    <title>PhonePe Style - History</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,42 +13,94 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body data-page="dashboard">
-    <div class="page">
-      <div class="topbar">
-        <a class="icon-btn" href="index.html"><</a>
+    <div class="page history-page">
+      <div class="topbar history-top">
+        <div class="title">History</div>
+        <button class="icon-btn">?</button>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="6"></circle>
+              <path d="M20 20l-4-4"></path>
+            </svg>
+          </span>
+          <input type="text" placeholder="Search" data-history-search />
+        </div>
+        <button class="icon-btn filter-btn" aria-label="Filter">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16"></path>
+            <path d="M7 12h10"></path>
+            <path d="M10 17h4"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="card invite-card">
         <div>
-          <div class="title">Payments Command</div>
-          <div class="subtitle">Live UPI view</div>
+          <div class="subtitle">Refer and earn Rs 200</div>
+          <div style="font-weight: 600; margin-top: 4px;">Invite your friends and family</div>
+          <button class="invite-btn">Invite a friend</button>
         </div>
-        <button class="icon-btn">ALL</button>
+        <div class="invite-art">Rs</div>
       </div>
 
-      <div class="card">
-        <div class="section-title" style="margin-top: 0;">
-          <span>Total transactions</span>
-          <span class="badge" data-total-payments>0</span>
-        </div>
-        <div class="balance" data-total-amount>Rs 0.00</div>
-      </div>
+      <div class="month-label" data-month-label>MARCH</div>
+      <div class="history-list history-feed" data-transactions></div>
+    </div>
 
-      <div class="card chart-card">
-        <div class="section-title" style="margin-top: 0;">
-          <span>Amount graph</span>
-          <span class="badge">Live</span>
-        </div>
-        <canvas id="amountChart" height="180"></canvas>
+    <div class="bottom-nav">
+      <a class="nav-item" href="index.html">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 11l8-6 8 6v8H4z"></path>
+            <path d="M9 19v-5h6v5"></path>
+          </svg>
+        </span>
+        Home
+      </a>
+      <div class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6"></circle>
+            <path d="M20 20l-4-4"></path>
+          </svg>
+        </span>
+        Search
       </div>
-
-      <div class="card">
-        <div class="section-title" style="margin-top: 0;">
-          <span>Payment list</span>
-          <span class="badge">Realtime</span>
-        </div>
-        <div class="history-list" data-transactions></div>
+      <a class="fab" href="scan.html" aria-label="Scan">
+        <span class="fab-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="4" width="6" height="6" rx="1.5"></rect>
+            <rect x="14" y="4" width="6" height="6" rx="1.5"></rect>
+            <rect x="4" y="14" width="6" height="6" rx="1.5"></rect>
+            <path d="M14 14h6v6h-6z"></path>
+          </svg>
+        </span>
+        <span class="fab-label">SCAN</span>
+      </a>
+      <div class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4a6 6 0 0 1 6 6v4l2 2H4l2-2v-4a6 6 0 0 1 6-6z"></path>
+            <path d="M9.5 18a2.5 2.5 0 0 0 5 0"></path>
+          </svg>
+        </span>
+        Alerts
+      </div>
+      <div class="nav-item active">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20a8 8 0 0 1 16 0"></path>
+          </svg>
+        </span>
+        History
       </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="/socket.io/socket.io.js"></script>
     <script src="app.js"></script>
   </body>

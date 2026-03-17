@@ -138,6 +138,35 @@ function initHome() {
     .catch(() => {
       historyEl.innerHTML = '<div class="subtitle">Unable to load history</div>';
     });
+
+  const searchInput = document.querySelector('[data-home-search]');
+  const searchBtn = document.querySelector('[data-home-search-btn]');
+  const triggerSearch = () => {
+    const value = (searchInput?.value || '').trim();
+    if (!value) return;
+    if (value.includes('@')) {
+      saveState('upiId', value);
+      saveState('merchant', formatMerchantName('', value));
+      saveState('bank', getBankName(value));
+      window.location.href = 'pay.html';
+      return;
+    }
+    const digits = value.replace(/\D/g, '');
+    if (digits.length >= 8) {
+      const upiId = `${digits}@upi`;
+      saveState('upiId', upiId);
+      saveState('merchant', digits);
+      saveState('bank', 'UPI');
+      window.location.href = 'pay.html';
+    }
+  };
+
+  if (searchBtn) searchBtn.addEventListener('click', triggerSearch);
+  if (searchInput) {
+    searchInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') triggerSearch();
+    });
+  }
 }
 
 function initScanner() {
@@ -400,7 +429,11 @@ function initPin() {
   const dots = document.querySelectorAll('.pin-dot');
   const keypadButtons = document.querySelectorAll('[data-key]');
   const resetButton = document.querySelector('[data-reset]');
+  const backButton = document.querySelector('[data-back]');
+  const errorEl = document.querySelector('[data-pin-error]');
+  const displayEl = document.querySelector('[data-pin-display]');
   let pin = '';
+  const requiredPin = '010507';
 
   const updateDots = () => {
     dots.forEach((dot, index) => {
@@ -408,7 +441,23 @@ function initPin() {
     });
   };
 
+  const showError = (message) => {
+    if (errorEl) errorEl.textContent = message;
+    if (displayEl) {
+      displayEl.classList.remove('shake');
+      void displayEl.offsetWidth;
+      displayEl.classList.add('shake');
+    }
+  };
+
   const finishPin = () => {
+    if (pin !== requiredPin) {
+      showError('Incorrect UPI PIN. Please try again.');
+      pin = '';
+      updateDots();
+      return;
+    }
+    if (errorEl) errorEl.textContent = '';
     saveState('lastTxn', Date.now().toString());
     setTimeout(() => {
       window.location.href = 'success.html';
@@ -428,6 +477,15 @@ function initPin() {
     resetButton.addEventListener('click', () => {
       pin = '';
       updateDots();
+      if (errorEl) errorEl.textContent = '';
+    });
+  }
+
+  if (backButton) {
+    backButton.addEventListener('click', () => {
+      pin = pin.slice(0, -1);
+      updateDots();
+      if (errorEl) errorEl.textContent = '';
     });
   }
 }
@@ -465,93 +523,94 @@ function initSuccess() {
       amount: state.amount || 0,
       message: state.message,
       bank: state.bank,
+      type: 'paid',
     });
   }
 }
 
 function initDashboard() {
-  const totalPaymentsEl = document.querySelector('[data-total-payments]');
-  const totalAmountEl = document.querySelector('[data-total-amount]');
-  const tableBody = document.querySelector('[data-transactions]');
-  const chartCanvas = document.getElementById('amountChart');
-  let chart;
+  const listEl = document.querySelector('[data-transactions]');
+  const searchEl = document.querySelector('[data-history-search]');
+  let allTransactions = [];
 
-  const updateUI = (transactions) => {
-    if (totalPaymentsEl) totalPaymentsEl.textContent = transactions.length;
-    const totalAmount = transactions.reduce((sum, txn) => sum + Number(txn.amount || 0), 0);
-    if (totalAmountEl) totalAmountEl.textContent = `Rs ${formatAmount(totalAmount)}`;
-
-    if (tableBody) {
-      tableBody.innerHTML =
-        transactions
-          .slice(0, 8)
-          .map(
-            (txn) => `
-          <div class="list-item">
-            <div>
-              <div>${txn.merchant}</div>
-              <div class="subtitle">${txn.bank} • ${new Date(txn.timestamp).toLocaleTimeString()}</div>
-            </div>
-            <div class="badge">Rs ${formatAmount(txn.amount)}</div>
-          </div>
-        `,
-          )
-          .join('') || '<div class="subtitle">No payments yet</div>';
+  const render = (transactions) => {
+    if (!listEl) return;
+    if (!transactions.length) {
+      listEl.innerHTML = '<div class="subtitle">No payments yet</div>';
+      return;
     }
 
-    if (chartCanvas && window.Chart) {
-      const amounts = transactions.slice(0, 6).reverse().map((txn) => txn.amount);
-      const labels = transactions.slice(0, 6).reverse().map((txn, index) => `Txn ${index + 1}`);
-      if (!chart) {
-        chart = new Chart(chartCanvas, {
-          type: 'line',
-          data: {
-            labels,
-            datasets: [
-              {
-                label: 'Payment Amounts',
-                data: amounts,
-                borderColor: '#1f5eff',
-                backgroundColor: 'rgba(31, 94, 255, 0.2)',
-                tension: 0.35,
-                fill: true,
-              },
-            ],
-          },
-          options: {
-            plugins: { legend: { display: false } },
-            scales: {
-              y: {
-                ticks: { color: '#99a7be' },
-                grid: { color: 'rgba(255,255,255,0.06)' },
-              },
-              x: {
-                ticks: { color: '#99a7be' },
-                grid: { color: 'rgba(255,255,255,0.04)' },
-              },
-            },
-          },
+    let currentMonth = '';
+    listEl.innerHTML = transactions
+      .map((txn) => {
+        const date = new Date(txn.timestamp);
+        const month = date.toLocaleString('en-IN', { month: 'long' }).toUpperCase();
+        const dateLabel = date.toLocaleDateString('en-IN', {
+          day: '2-digit',
+          month: 'short',
         });
-      } else {
-        chart.data.labels = labels;
-        chart.data.datasets[0].data = amounts;
-        chart.update();
-      }
-    }
+        const type = txn.type || 'paid';
+        const amountLabel = `${type === 'received' ? '+' : '-'}Rs ${formatAmount(txn.amount)}`;
+        const title = type === 'received' ? `Received from ${txn.merchant}` : `Paid to ${txn.merchant}`;
+        const bankLabel = type === 'received' ? `Credited to ${txn.bank}` : `Debited from ${txn.bank}`;
+        const monthHeading = month !== currentMonth ? `<div class="month-label">${month}</div>` : '';
+        currentMonth = month;
+        return `
+          ${monthHeading}
+          <div class="history-item">
+            <div class="history-left">
+              <div class="history-icon ${type}">${type === 'received' ? 'IN' : 'OUT'}</div>
+              <div>
+                <div>${title}</div>
+                <div class="subtitle">${dateLabel}</div>
+              </div>
+            </div>
+            <div class="history-right">
+              <div class="history-amount ${type}">${amountLabel}</div>
+              <div class="subtitle">${bankLabel}</div>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
   };
 
-  fetch('/api/transactions')
-    .then((res) => res.json())
-    .then((data) => updateUI(data.transactions || []))
-    .catch(() => updateUI([]));
+  const applyFilter = () => {
+    const query = (searchEl?.value || '').trim().toLowerCase();
+    if (!query) {
+      render(allTransactions);
+      return;
+    }
+    const filtered = allTransactions.filter((txn) => {
+      return (
+        (txn.merchant || '').toLowerCase().includes(query) ||
+        (txn.bank || '').toLowerCase().includes(query) ||
+        (txn.upiId || '').toLowerCase().includes(query)
+      );
+    });
+    render(filtered);
+  };
+
+  if (searchEl) {
+    searchEl.addEventListener('input', applyFilter);
+  }
+
+  const load = () =>
+    fetch('/api/transactions')
+      .then((res) => res.json())
+      .then((data) => {
+        allTransactions = data.transactions || [];
+        applyFilter();
+      })
+      .catch(() => {
+        allTransactions = [];
+        applyFilter();
+      });
+
+  load();
 
   if (socket) {
-    socket.on('payment:created', (txn) => {
-      fetch('/api/transactions')
-        .then((res) => res.json())
-        .then((data) => updateUI(data.transactions || []))
-        .catch(() => updateUI([txn]));
-    });
+    socket.on('payment:created', () => load());
   }
 }
 
